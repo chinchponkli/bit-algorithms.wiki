@@ -15,7 +15,6 @@ However, in python you can also swap values of two variable like this:
 a, b = b, a
 ```
 
-
 ## Check if a given integer is even or odd
 
 A number in its binary representation has least significant bit as 0 is even and 1 as odd. To check this we can take `bitwise and` of the number with 1.
@@ -32,4 +31,22 @@ In computers the sign of a number is indicated by the leftmost bit. For negative
 ```python
 def isOppositeSign(a, b):
     return (a ^ b) < 0
+```
+
+## Add 1 to a given integer
+
+This is a bit tricky. When you add 1 to a number all the set bits before first unset bit (from least significant bit to most significant bit) are set to 0 and the first unset bit is set. In other words you flip all the bits right to the first unset bit including the first unset bit.
+
+Let us add 1 to 11.
+
+`11 -> 10011 (First unset bit is third from right. Flip them all) -> 10100 -> 12`
+
+Mathematically, 
+
+`-x = ~x + 1` (Negative numbers are stored as two complement. Flip all bits and add 1)
+Now, `~x = -x - 1 ==> -~x = x + 1`. The expression `-~x` adds 1 to a given integer.
+
+```python
+def addOne(n):
+    return -~n
 ```

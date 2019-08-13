@@ -24,4 +24,12 @@ A number in its binary representation has least significant bit as 0 is even and
 def isOdd(n):
     return (n & 1) == 1
 ```
+
+## Detect if two integers have opposite sign or not
+
+In computers the sign of a number is indicated by the leftmost bit. For negative numbers it is 1 and forpositive numbers it is 0. We can simply use `bitwise xor` on two numbers. If the result is negative numbers are of opposite signs as `1 ^ 0 = 1` else same sign. It assumes that 0 is a positive number.
+
+```python
+def isOppositeSign(a, b):
+    return (a ^ b) < 0
 ```

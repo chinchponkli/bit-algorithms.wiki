@@ -24,3 +24,15 @@ def findRightmostSetBitPosition(n):
     return math.log(n ^ (n & (n - 1)), 2) + 1
 ```
 
+## Find number of set bits in a number
+
+Keep unsetting righmost set bit till the number becomes 0 and keep a count.
+
+```python
+def findNumberOfSetBits(n):
+    count = 0
+    while n != 0:
+        count += 1
+        n = n & (n - 1)
+    return count
+```

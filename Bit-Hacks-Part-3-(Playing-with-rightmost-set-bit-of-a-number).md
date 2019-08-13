@@ -36,3 +36,12 @@ def findNumberOfSetBits(n):
         n = n & (n - 1)
     return count
 ```
+
+## Check if a given number is power of 2
+
+A number is power of 2 if it has only one set bit. So, on unsetting the righmost bit the number shall become 0.
+
+```python
+def isPowerOf2(n):
+    return n & (n - 1) == 0
+```

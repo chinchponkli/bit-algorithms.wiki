@@ -1,1 +1,26 @@
-s
+## Unset the rightmost set bit of a number
+
+For a given number ```n```, the expression `n & (n - 1)` unsets the rightmost set bit.
+
+Let us say `n = 24`.
+
+Binary representation of 24 --> `11000`
+Binary representation of 23 --> `10111`   (Can be simply obtained by flipping bits including and after the rightmost set bit)
+
+Since, all the bits including and after the rightmost set bit are flipped we can do `bitwise and` to unset the righmost set bit.
+
+```python
+def unsetRightmostSetBit(n):
+    return n & (n - 1)
+```
+
+## Find position of the rightmost set bit
+You now have a number with rightmost bit set and righmost bit unset. Just do their `bitwise xor` to get a having only one set bit which is the rightmost bit in original number. A simple `log<sub>2</sub>n + 1` will give you the position.
+
+```python
+import math
+
+def findRightmostSetBitPosition(n):
+    return math.log(n ^ (n & (n - 1)), 2) + 1
+```
+

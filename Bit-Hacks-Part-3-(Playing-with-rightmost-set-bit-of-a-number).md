@@ -39,9 +39,9 @@ def findNumberOfSetBits(n):
 
 ## Check if a given number is power of 2
 
-A number is power of 2 if it has only one set bit. So, on unsetting the righmost bit the number shall become 0.
+A number is power of 2 if it has only one set bit. So, on unsetting the righmost bit the number shall become 0. This works only for positive integers and fails for n = 0. So, we explicitly put a check for `n > 0`
 
 ```python
 def isPowerOf2(n):
-    return n & (n - 1) == 0
+    return n > 0 and n & (n - 1) == 0
 ```

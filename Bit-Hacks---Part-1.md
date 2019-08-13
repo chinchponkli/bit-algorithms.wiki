@@ -43,7 +43,7 @@ Let us add 1 to 11.
 
 Mathematically, 
 
-`-x = ~x + 1` (Negative numbers are stored as two complement. Flip all bits and add 1)
+`-x = ~x + 1` (Negative numbers are stored as two complement. Flip all bits and add 1). 
 Now, `~x = -x - 1 ==> -~x = x + 1`. The expression `-~x` adds 1 to a given integer.
 
 ```python

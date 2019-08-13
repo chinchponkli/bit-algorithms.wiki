@@ -14,3 +14,30 @@ Now, you have a number in which only kth bit is set as x<sub>k</sub>. If you do 
 def isKthBitSet(n, k):
     return (1 << (k - 1)) & n != 0
 ```
+
+## Set the kth bit
+
+To set the kth bit you just need to do `bitwise or` with x<sub>k</sub>.
+
+```python
+def setKthBit(n, k):
+    return (1 << (k - 1)) | n
+```
+
+## Unset the kth bit
+
+To unset the kth bit, you need to do a `bitwise and` with all bits of x<sub>k</sub> flipped.
+
+```python
+def unsetKthBit(n, k):
+    return ~(1 << (k - 1)) & n
+```
+
+## Toggle the kth bit
+
+To toggle the kth bit, you need to do a `bitwise xor` with x<sub>k</sub>
+
+```python
+def toggleKthBit(n , k):
+    return (1 << (k - 1)) ^ n
+```
